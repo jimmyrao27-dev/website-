@@ -1,601 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050b1f">
-  <meta name="description" content="VtrixOrbit Technologies provides ERP consulting, implementation, customisation, integration and support for growing businesses across India.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>VtrixOrbit Technologies – ERP Consulting Partner</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>VtrixOrbit Technologies</title>
+
+  <meta name="description" content="VtrixOrbit Technologies">
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="./assets/vtrixorbit-logo-transparent.png"
+  >
 
   <style>
-    :root {
-      --bg: #050b1f;
-      --card: #0d1a3a;
-      --line: #1f3366;
-      --tx: #e8eefc;
-      --mut: #9fb0d6;
-      --ac: #2f8cff;
-      --ac2: #5fd0ff;
-      color-scheme: dark;
+    * {
+      box-sizing: border-box;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-      -webkit-text-size-adjust: 100%;
+    html, body {
+      min-height: 100%;
+      margin: 0;
     }
 
     body {
-      margin: 0;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      background: var(--bg);
-      color: var(--tx);
-      font: 16px/1.6 "Segoe UI", Roboto, Arial, sans-serif;
-      overflow-x: hidden;
-    }
-
-    a { color: var(--ac2); }
-    img { max-width: 100%; }
-
-    nav {
-      position: sticky;
-      top: env(safe-area-inset-top, 0px);
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding: 10px 5vw;
-      background: rgba(5, 11, 31, .92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      flex: 0 0 auto;
-      padding: 3px 8px;
-      background: #fff;
-      border-radius: 10px;
-    }
-
-    .logo img { display: block; height: 38px; width: auto; }
-
-    nav .links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
-
-    nav a.l {
-      color: var(--tx);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    nav a.l.on, nav a.l:hover, nav a.l:focus-visible {
-      background: var(--ac);
-      color: #fff;
-    }
-
-    .page {
-      display: none;
-      padding: 0 5vw 60px;
-      max-width: 1200px;
-      margin: auto;
-      min-height: 55vh;
-    }
-
-    .page.on { display: block; animation: page-in .35s ease both; }
-
-    @keyframes page-in {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .vx-banner {
-      width: min(calc(100vw - 10vw), 1120px);
-      aspect-ratio: 1200 / 560;
-      min-height: 180px;
-      margin: 18px auto 14px;
-      border: 1px solid rgba(95, 208, 255, .24);
-      border-radius: 12px;
-      background: #020b24 url("./vtrixorbit-banner.jpg") center / cover no-repeat;
-      box-shadow: 0 18px 50px rgba(5, 35, 102, .18);
-      overflow: hidden;
-    }
-
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
-      gap: clamp(12px, 2.5vw, 34px);
-      align-items: center;
-      width: min(100%, 1120px);
-      margin: 0 auto;
-      min-height: min(72vh, 680px);
-    }
-
-    #orbit { width: 100%; height: auto; aspect-ratio: 5 / 4; display: block; }
-
-    h1 {
-      max-width: 14ch;
-      font-size: clamp(32px, 4.2vw, 54px);
-      line-height: 1.12;
-      letter-spacing: -.025em;
-      margin: .2em 0 .32em;
-    }
-
-    h2 { font-size: clamp(24px, 3.5vw, 36px); margin: 1.4em 0 .3em; }
-    h3 { margin: .2em 0; }
-
-    .g {
-      background: linear-gradient(90deg, var(--ac), var(--ac2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .tag {
-      letter-spacing: .2em;
-      font-size: 13px;
-      color: var(--ac2);
-      font-weight: 700;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 26px;
-      border-radius: 30px;
-      background: linear-gradient(90deg, var(--ac), #1c5bd8);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      border: 0;
-      cursor: pointer;
-      font-size: 16px;
-      margin: 8px 8px 0 0;
-    }
-
-    .btn.o { background: none; border: 1px solid var(--ac); }
-    .btn:disabled { opacity: .65; cursor: wait; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: 18px;
-    }
-
-    .contact-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-      align-items: start;
-    }
-
-    .card {
-      min-width: 0;
-      background: linear-gradient(160deg, var(--card), #081230);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-      transition: border-color .25s, box-shadow .25s;
-    }
-
-    .card:hover {
-      border-color: var(--ac);
-      box-shadow: 0 18px 40px rgba(47, 140, 255, .16);
-    }
-
-    .card ul { padding-left: 18px; color: var(--mut); margin: .4em 0; }
-    .card p { color: var(--mut); }
-    .pill {
-      display: inline-block;
-      background: #12306a;
-      color: var(--ac2);
-      border-radius: 12px;
-      padding: 2px 10px;
-      font-size: 12px;
-      margin-bottom: 6px;
-    }
-
-    .price { font-size: 26px; font-weight: 800; }
-    .note { color: var(--mut); font-size: 14px; }
-
-    form {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    form .w { grid-column: 1 / -1; }
-    label { font-size: 14px; color: var(--mut); display: block; margin-bottom: 4px; }
-
-    input, select, textarea {
-      width: 100%;
-      min-width: 0;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #081230;
-      color: var(--tx);
-      font: inherit;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--ac);
-      outline-offset: 1px;
-    }
-
-    #msg { margin-top: 10px; font-weight: 600; overflow-wrap: anywhere; }
-    #msg a { display: inline-block; margin-top: 6px; }
-
-    .soc { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
-    .soc a {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      color: #fff;
-      transition: transform .25s;
+      padding: 28px;
+      background: #06132f;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    .soc a:hover { transform: translateY(-4px); }
-    .soc svg { width: 24px; height: 24px; fill: #fff; }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px 5vw;
-      text-align: center;
-      color: var(--mut);
+    main {
+      width: min(100%, 1120px);
+      display: grid;
+      place-items: center;
     }
 
-    @media (max-width: 800px) {
-      html { scroll-padding-top: 130px; }
+    .brand-logo {
+      display: block;
+      width: min(100%, 1050px);
+      height: auto;
+      object-fit: contain;
+    }
 
-      nav { gap: 10px; padding: 10px 4vw; }
-      nav .links {
-        width: 100%;
-        margin-left: 0;
-        justify-content: center;
+    @media (max-width: 600px) {
+      body {
+        padding: 18px;
       }
 
-      nav a.l { padding: 7px 10px; font-size: 14px; }
-      .page { padding-left: 4vw; padding-right: 4vw; }
-      .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-      form { grid-template-columns: minmax(0, 1fr); }
-      .contact-layout { grid-template-columns: minmax(0, 1fr); }
-      .vx-banner {
+      .brand-logo {
         width: 100%;
-        min-height: 160px;
-        margin: 12px auto 10px;
-        border-radius: 8px;
-        background-size: cover;
-        background-position: center;
-      }
-    }
-
-    @media (max-width: 420px) {
-      nav a.l { padding: 6px 8px; font-size: 13px; }
-      .logo img { height: 32px; }
-      .card { padding: 18px; }
-      .vx-banner { aspect-ratio: 16 / 9; min-height: 150px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <nav aria-label="Main navigation">
-    <a class="logo" href="#home" aria-label="VtrixOrbit Technologies home">
-      <img alt="VtrixOrbit Technologies" src="./Logo.png">
-    </a>
-    <div class="links">
-      <a class="l" href="#home">Home</a>
-      <a class="l" href="#about">About &amp; Products</a>
-      <a class="l" href="#services">Services</a>
-      <a class="l" href="#pricing">Pricing</a>
-      <a class="l" href="#contact">Contact Us</a>
-    </div>
-  </nav>
 
-  <!-- 1. HOME -->
-  <section class="page" id="p-home">
-    <div class="vx-banner" role="img" aria-label="VtrixOrbit Technologies banner"></div>
-    <div class="hero">
-      <div>
-        <div class="tag">CONSULT • IMPLEMENT • INTEGRATE • OPTIMIZE</div>
-        <h1>Free your business from manual work through <span class="g">smart automation.</span></h1>
-        <p class="note" style="font-size:17px">VtrixOrbit Technologies is your trusted ERP consulting partner. We help businesses simplify operations, improve productivity and accelerate digital transformation across India.</p>
-        <a class="btn" href="#contact">Request a Demo</a>
-        <a class="btn o" href="#about">Explore Products</a>
-        <p><b>One Dashboard. One Business Solution.</b><br>Save Time, Work Smarter, Grow Faster.</p>
-      </div>
-      <video id="orbit" autoplay muted loop playsinline preload="metadata" poster="./orbit-poster.jpg" aria-label="Satellite orbiting the Earth">
-        <source src="./orbit.mp4" type="video/mp4">
-      </video>
-    </div>
+  <main aria-label="VtrixOrbit Technologies">
 
-    <h2>Our technology partners</h2>
-    <div class="grid">
-      <div class="card"><span class="pill">Partner</span><h3>Aasaan ERP</h3><p>Comprehensive ERP for SMEs, MSMEs, manufacturers, distributors, waste management organisations and growing enterprises.</p></div>
-      <div class="card"><span class="pill">Partner</span><h3>Solver Solutions</h3><p>Specialised software for retail, wholesale, trading, manufacturing, restaurants, hotels, schools and educational institutions.</p></div>
-    </div>
+    <img
+      class="brand-logo"
+      src="./assets/vtrixorbit-logo-transparent.png"
+      alt="VtrixOrbit Technologies"
+    >
 
-    <h2>Why choose us</h2>
-    <div class="grid" id="why"></div>
-  </section>
+  </main>
 
-  <!-- 2. ABOUT & PRODUCTS -->
-  <section class="page" id="p-about">
-    <h2>VtrixOrbit Technologies</h2>
-    <div class="grid">
-      <div class="card"><h3>Who we are</h3><p>An ERP consulting and technology solutions company delivering end-to-end consulting, implementation, customisation, integration, training and support tailored to each client’s business.</p></div>
-      <div class="card"><h3>Our vision</h3><p>To become a leading ERP consulting partner by delivering innovative, reliable and value-driven technology solutions that empower businesses.</p></div>
-      <div class="card"><h3>Our mission</h3><ul><li>High-quality ERP consulting</li><li>Digital transformation through intelligent solutions</li><li>Long-term partnerships built on trust</li><li>Maximum operational efficiency</li></ul></div>
-    </div>
-
-    <h2>Industries We Serve</h2>
-    <div class="grid" id="seg"></div>
-    <h2>Aasaan ERP products</h2>
-    <div class="grid" id="aasaan"></div>
-    <h2>Solver Solutions products</h2>
-    <div class="grid" id="solver"></div>
-    <p class="note">Product suitability depends on your workflow, modules, configuration and licensing. Products belong to their respective providers.</p>
-  </section>
-
-  <!-- 3. SERVICES -->
-  <section class="page" id="p-services">
-    <h2>Services we provide</h2>
-    <div class="grid" id="svc"></div>
-    <h2>Our process</h2>
-    <div class="grid" id="proc"></div>
-  </section>
-
-  <!-- 4. PRICING -->
-  <section class="page" id="p-pricing">
-    <h2>Implementation service pricing</h2>
-    <p class="note">Pricing is quoted after a requirement discussion, based on users, modules, customisation and integrations. Software licence cost is separate. Use these packages as a starting point.</p>
-    <div class="grid">
-      <div class="card"><span class="pill">Starter</span><h3>Quick Start</h3><div class="price">Custom quote</div><ul><li>For small teams and simple workflows</li><li>Requirement analysis</li><li>Standard module configuration</li><li>Master data setup</li><li>User training</li><li>Go-live support</li></ul><a class="btn" href="#contact">Get a quote</a></div>
-      <div class="card" style="border-color:var(--ac)"><span class="pill">Most popular</span><h3>Business Growth</h3><div class="price">Custom quote</div><ul><li>For growing SMEs and distributors</li><li>Everything in Quick Start</li><li>Data migration</li><li>Custom reports and dashboards</li><li>Workflow automation</li><li>GST and accounting configuration</li></ul><a class="btn" href="#contact">Get a quote</a></div>
-      <div class="card"><span class="pill">Enterprise</span><h3>Enterprise Transformation</h3><div class="price">Custom quote</div><ul><li>For manufacturers and multi-location firms</li><li>Everything in Business Growth</li><li>Custom modules</li><li>API and third-party integrations</li><li>User acceptance testing</li><li>Hypercare after go-live</li></ul><a class="btn" href="#contact">Get a quote</a></div>
-    </div>
-    <h2>Support and AMC</h2>
-    <div class="card"><p>After go-live we offer an Annual Maintenance Contract covering technical support, performance optimisation, and upgrades guidance. Support priority and response times are agreed in your contract.</p><a class="btn o" href="#contact">Discuss AMC</a></div>
-  </section>
-
-  <!-- 5. CONTACT -->
-  <section class="page" id="p-contact">
-    <h2>Contact us</h2>
-    <div class="grid contact-layout">
-      <div class="card">
-        <h3>VtrixOrbit Technologies</h3>
-        <p>Your Trusted ERP Consulting Partner</p>
-        <p>📧 <a href="mailto:info.vtrixorbittechnologies@gmail.com">info.vtrixorbittechnologies@gmail.com</a><br>
-          📞 <a href="tel:+918140633796">+91 8140633796</a><br>🌍 India</p>
-        <div class="soc">
-          <a title="Facebook" aria-label="Facebook" style="background:#1877f2" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1JqZ3Xqaj9/"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-.9.4-1.7 1.8-1.7h1.5V4.1S15.5 3.9 14.3 3.9c-2.6 0-4.1 1.5-4.1 4.2v2.6H7.5V14h2.7v8z"/></svg></a>
-          <a title="Instagram" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a03f,#e1306c,#5b51d8)" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/vtrixorbittechnologies?utm_source=qr&amp;knvt=aDh2NG9xODdjMzB1"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
-          <a title="WhatsApp" aria-label="WhatsApp" style="background:#25d366" target="_blank" rel="noopener noreferrer" href="https://wa.me/918140633796"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
-          <a title="LinkedIn" aria-label="LinkedIn" style="background:#0a66c2" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/vtrixorbit-technologies-b3134a418?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"><svg viewBox="0 0 24 24"><path d="M4.5 8.5h3.8V20H4.5zM6.4 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10.5 8.5h3.6v1.6c.5-1 1.8-1.9 3.7-1.9 3.9 0 4.7 2.6 4.7 5.9V20h-3.8v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20h-3.8z"/></svg></a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Send us your enquiry</h3>
-        <form id="f">
-          <div><label for="company">Company Name *</label><input id="company" name="Company Name" autocomplete="organization" required></div>
-          <div><label for="person">Contact Person Name *</label><input id="person" name="Contact Person Name" autocomplete="name" required></div>
-          <div><label for="designation">Designation</label><input id="designation" name="Designation"></div>
-          <div><label for="industry">Industry Type *</label><select id="industry" name="Industry Type" required><option value="">Select…</option><option>Manufacturing</option><option>Trading &amp; Distribution</option><option>Retail</option><option>Healthcare</option><option>Education</option><option>Construction</option><option>Logistics &amp; Supply</option><option>Waste &amp; Recycling</option><option>Professional Services</option><option>Other</option></select></div>
-          <div><label for="location">Company Location *</label><input id="location" name="Company Location" autocomplete="address-level2" required></div>
-          <div><label for="mobile">Mobile Number *</label><input id="mobile" name="Mobile Number" type="tel" inputmode="tel" pattern="[0-9+ \-]{10,15}" required></div>
-          <div class="w"><label for="email">Email ID *</label><input id="email" name="Email ID" type="email" autocomplete="email" required></div>
-          <div class="w"><label for="erp">Current Software / ERP</label><input id="erp" name="Current Software ERP" placeholder="e.g. Tally, Excel, none"></div>
-          <div class="w"><label for="challenge">Major Business Challenges</label><textarea id="challenge" name="Major Business Challenges" rows="4"></textarea></div>
-          <div class="w">
-            <button class="btn" id="submit-enquiry" type="submit">Submit enquiry</button>
-            <div id="msg" role="status" aria-live="polite"></div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer>© <span id="year"></span> VtrixOrbit Technologies • Consult • Implement • Integrate • Optimize<br>Aasaan ERP and Solver Solutions are products of their respective owners.</footer>
-  <script>
-    // Add your deployed Google Apps Script Web App URL between the quotes.
-    // Leave blank to use the WhatsApp enquiry fallback.
-    var SCRIPT_URL = "";
-    var WA = "918140633796";
-
-    var L = function (items) {
-      return items.map(function (x) {
-        return '<div class="card"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>';
-      }).join("");
-    };
-
-    var LL = function (items) {
-      return items.map(function (x) {
-        return '<div class="card"><span class="pill">' + x[2] + '</span><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>';
-      }).join("");
-    };
-
-    function byId(id) { return document.getElementById(id); }
-
-    function initContent() {
-      byId("why").innerHTML = L([
-        ["Experienced consultants", "Tailor-made solutions built around your processes."],
-        ["Cost-effective, fast deployment", "A clear methodology from analysis to go-live."],
-        ["Reliable support", "Training, AMC and technical help after launch."],
-        ["Scalable and future-ready", "Systems that grow with your business."]
-      ]);
-
-      byId("seg").innerHTML = L([
-        ["Manufacturing &amp; Engineering", "Production planning, BOM and multi-level BOM scenarios, quality and inventory. Make to order, make to stock and subcontracting."],
-        ["Retail &amp; Wholesale", "Billing, POS, stock and GST compliance."],
-        ["Trading &amp; Distribution", "Purchase, sales, outstanding and multi-branch operations."],
-        ["Waste &amp; Recycling", "Collection, fleet, weighbridge and MRF management."],
-        ["Education", "Admissions, fees, attendance and exams."],
-        ["Hospitality", "Restaurant and hotel operations."],
-        ["Construction &amp; Logistics", "Projects, procurement and fleet control."],
-        ["SMEs &amp; Professional Services", "CRM, invoicing, tasks and reports."]
-      ]);
-
-      byId("aasaan").innerHTML = LL([
-        ["Aasaan ERP Enterprise", "Finance, CRM, procurement, inventory, manufacturing, BOM, quality, HR and payroll, multi-company and multi-location.", "Enterprise"],
-        ["Aasaan ERP Lite", "Cloud ERP for SMEs: CRM, lead capture, quotations and invoicing, purchase, inventory, GST reports and mobile access.", "SME"],
-        ["AWM – Aasaan Waste Management", "Waste collection, GPS and routes, weighbridge, RFID and QR tracking, MRF, scrap inventory and billing.", "Industry"],
-        ["AasaanMart", "B2B network to discover suppliers, submit requirements and compare quotations.", "B2B"]
-      ]);
-
-      byId("solver").innerHTML = LL([
-        ["Speed Plus 9", "GST billing, POS and barcode, inventory, batch and expiry, accounting, e-invoice and e-way bill, web store and mobile app.", "Business ERP"],
-        ["i-Genius 2.0", "School and college ERP: admissions, fees, attendance, exams, report cards, transport and parent-teacher app.", "Education"]
-      ]);
-
-      byId("svc").innerHTML = L([
-        ["ERP Consulting", "Business process analysis, ERP strategy and planning, ERP selection and roadmap, digital transformation."],
-        ["ERP Implementation", "End-to-end deployment, system configuration, data migration, user acceptance testing and go-live support."],
-        ["ERP Customisation", "Custom modules, workflow automation, business-specific enhancements, custom reports and dashboards."],
-        ["Integration &amp; Support", "CRM, accounting, HRMS, API and third-party integrations, training, maintenance and AMC."]
-      ]);
-
-      byId("proc").innerHTML = L([
-        ["01 Requirement analysis", "Understand your current workflows."],
-        ["02 Solution design", "Map needs to the right modules."],
-        ["03 Implementation", "Configure and set up the ERP."],
-        ["04 Customisation &amp; integration", "Build what is specific to you."],
-        ["05 Testing &amp; QA", "Verify before launch."],
-        ["06 User training", "Prepare your team."],
-        ["07 Go-live support", "Smooth transition to live use."],
-        ["08 Maintenance", "Ongoing support and optimisation."]
-      ]);
-    }
-
-    // Simple hash router: the five sections behave as five navigable views.
-    var pageNames = ["home", "about", "services", "pricing", "contact"];
-
-    function route() {
-      var current = (window.location.hash || "#home").slice(1);
-      if (pageNames.indexOf(current) === -1) current = "home";
-
-      pageNames.forEach(function (name) {
-        var section = byId("p-" + name);
-        if (section) section.classList.toggle("on", name === current);
-      });
-
-      document.querySelectorAll("nav a.l").forEach(function (link) {
-        var active = link.getAttribute("href") === "#" + current;
-        link.classList.toggle("on", active);
-        if (active) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      });
-
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
-
-    function addWhatsAppFallback(message, formData) {
-      var text = "New ERP enquiry\n" + Array.from(formData.entries()).map(function (entry) {
-        return entry[0] + ": " + entry[1];
-      }).join("\n");
-
-      var link = document.createElement("a");
-      link.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Continue via WhatsApp";
-      byId("msg").textContent = message + " ";
-      byId("msg").appendChild(link);
-    }
-
-    function initForm() {
-      var form = byId("f");
-      var button = byId("submit-enquiry");
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
-
-        var formData = new FormData(form);
-        var payload = {};
-        formData.forEach(function (value, key) { payload[key] = value; });
-        payload.Timestamp = new Date().toISOString();
-
-        if (!SCRIPT_URL || SCRIPT_URL.indexOf("https://") !== 0) {
-          addWhatsAppFallback("The online form is not connected yet.", formData);
-          return;
-        }
-
-        button.disabled = true;
-        button.textContent = "Sending…";
-        byId("msg").textContent = "Sending your enquiry request…";
-
-        fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        }).then(function () {
-          // A no-cors response is opaque; the browser cannot verify that Apps Script
-          // wrote the row to the spreadsheet. Do not falsely claim verified delivery.
-          byId("msg").textContent = "The submission request was sent. This page cannot verify that Google Sheets received it. For immediate confirmation, use WhatsApp.";
-          var link = document.createElement("a");
-          link.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello VtrixOrbit Technologies, I have submitted an enquiry through your website. Please confirm receipt.");
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "Contact us on WhatsApp";
-          byId("msg").appendChild(document.createElement("br"));
-          byId("msg").appendChild(link);
-        }).catch(function () {
-          addWhatsAppFallback("We could not confirm the online submission. You can send the enquiry through WhatsApp instead.", formData);
-        }).finally(function () {
-          button.disabled = false;
-          button.textContent = "Submit enquiry";
-        });
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      initContent();
-      initForm();
-      byId("year").textContent = new Date().getFullYear();
-      window.addEventListener("hashchange", route);
-      route();
-
-      var video = byId("orbit");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        video.removeAttribute("autoplay");
-        video.pause();
-      }
-
-      if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
-        navigator.serviceWorker.register("./sw.js").catch(function (error) {
-          console.warn("Service worker registration failed:", error);
-        });
-      }
-    });
-  </script>
-  <script src="./chat.js"></script>
 </body>
 </html>
