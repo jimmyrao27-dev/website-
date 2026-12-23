@@ -108,14 +108,12 @@
     .vx-banner {
       width: min(calc(100vw - 10vw), 1120px);
       aspect-ratio: 1200 / 560;
-      position: relative;
-      isolation: isolate;
       min-height: 180px;
       margin: 18px auto 14px;
       border: 1px solid rgba(95, 208, 255, .24);
       border-radius: 12px;
-      background: #020b24 url("./vtrixorbit-orbit.svg") center / cover no-repeat;
-      box-shadow: 0 18px 50px rgba(5, 35, 102, .28), 0 0 34px rgba(47,140,255,.12);
+      background: #020b24 url("./vtrixorbit-banner.jpg") center / cover no-repeat;
+      box-shadow: 0 18px 50px rgba(5, 35, 102, .18);
       overflow: hidden;
     }
 
@@ -130,16 +128,7 @@
       min-height: min(72vh, 680px);
     }
 
-    #cv { width: 100%; height: clamp(420px, 56vw, 650px); display: block; }
-    .orbit-wrap { position:relative; width:100%; min-width:0; overflow:hidden; border:1px solid rgba(75,154,255,.24); border-radius:22px; background:radial-gradient(ellipse at 50% 48%,#102b67 0%,#071638 48%,#020817 100%); box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 55px rgba(42,111,255,.12); }
-    .orbit-caption { position:absolute; z-index:2; top:20px; left:24px; right:24px; text-align:center; pointer-events:none; }
-    .orbit-caption h2 { margin:4px 0 0; font-size:clamp(22px,3vw,34px); }
-    .orbit-caption p { margin:0; }
-    .orbit-controls { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; padding:0 16px 18px; }
-    .orbit-controls .btn { margin:0; }
-    .orbit-wrap:after { content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(1,5,18,.4) 100%); }
-    @media(max-width:800px){#cv{height:460px}.orbit-caption{top:14px}.orbit-caption p{font-size:13px}}
-    @media(max-width:420px){#cv{height:390px}.orbit-wrap{border-radius:14px}.orbit-controls{padding-bottom:14px}}
+    #orbit { width: 100%; height: auto; aspect-ratio: 5 / 4; display: block; }
 
     h1 {
       max-width: 14ch;
@@ -285,7 +274,6 @@
       nav a.l { padding: 7px 10px; font-size: 14px; }
       .page { padding-left: 4vw; padding-right: 4vw; }
       .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-      #cv { height: 300px; }
       form { grid-template-columns: minmax(0, 1fr); }
       .contact-layout { grid-template-columns: minmax(0, 1fr); }
       .vx-banner {
@@ -302,7 +290,6 @@
       nav a.l { padding: 6px 8px; font-size: 13px; }
       .logo img { height: 32px; }
       .card { padding: 18px; }
-      #cv { height: 250px; }
       .vx-banner { aspect-ratio: 16 / 9; min-height: 150px; }
     }
 
@@ -314,134 +301,6 @@
         transition-duration: .01ms !important;
       }
     }
-    /* VtrixOrbit floating ERP chatbot */
-
-#vx-chat-button {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 9998;
-  border: 0;
-  border-radius: 50px;
-  padding: 15px 23px;
-  color: white;
-  background: linear-gradient(120deg,#087cff,#7547e9);
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 5px 30px #087cff66;
-}
-
-#vx-chat-window {
-  position: fixed;
-  right: 24px;
-  bottom: 90px;
-  width: min(360px, calc(100vw - 28px));
-  height: 490px;
-  max-height: calc(100dvh - 115px);
-  z-index: 9999;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #2456a0;
-  border-radius: 18px;
-  background: #07142e;
-  color: #fff;
-  box-shadow: 0 15px 55px #0009;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-#vx-chat-window.open {
-  display: flex;
-}
-
-.vx-chat-header {
-  padding: 17px;
-  background: linear-gradient(120deg,#0758bd,#5730b4);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.vx-chat-header small {
-  display: block;
-  color: #c6e6ff;
-  margin-top: 3px;
-}
-
-#vx-chat-close {
-  background: transparent;
-  color: white;
-  border: 0;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-#vx-chat-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.vx-message {
-  padding: 11px 13px;
-  border-radius: 13px;
-  max-width: 88%;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-.vx-bot {
-  align-self: flex-start;
-  background: #142d54;
-}
-
-.vx-user {
-  align-self: flex-end;
-  background: #126bd0;
-}
-
-.vx-chat-options {
-  padding: 8px 13px 13px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-top: 1px solid #20385d;
-}
-
-.vx-chat-options button {
-  background: #102d59;
-  color: #a9dfff;
-  border: 1px solid #297bd0;
-  border-radius: 20px;
-  padding: 9px 12px;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.vx-chat-options button:hover {
-  background: #176bd0;
-  color: white;
-}
-
-@media(max-width:480px) {
-  #vx-chat-button {
-    right: 14px;
-    bottom: 14px;
-  }
-
-  #vx-chat-window {
-    right: 10px;
-    bottom: 78px;
-    width: calc(100vw - 20px);
-    height: min(490px, calc(100dvh - 100px));
-  }
-}
   </style>
 </head>
 
@@ -471,16 +330,9 @@
         <a class="btn o" href="#about">Explore Products</a>
         <p><b>One Dashboard. One Business Solution.</b><br>Save Time, Work Smarter, Grow Faster.</p>
       </div>
-      <div class="orbit-wrap">
-        <div class="orbit-caption"><span class="tag">VTRIXORBIT TECHNOLOGIES</span><h2>Four services. <span class="g">One connected orbit.</span></h2><p class="note">Explore our ERP consulting, implementation, customisation and integration capabilities.</p></div>
-        <canvas id="cv" aria-label="Three-dimensional VtrixOrbit planet with four moving service satellites"></canvas>
-        <div class="orbit-controls"><button class="btn" id="record-orbit" type="button">Record 15-second video</button><span id="record-status" class="note" role="status" aria-live="polite">Watch the orbital system in motion.</span></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin:10px auto 28px;max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
-      <div><span class="pill">3D brand experience</span><h3>Watch the four services orbit VtrixOrbit</h3><p>Use the recording control in the 3D showcase above to download a 15-second video of the live animation.</p></div>
-      <a class="btn" href="#services">Explore services</a>
+      <video id="orbit" autoplay muted loop playsinline preload="metadata" poster="./orbit-poster.jpg" aria-label="Satellite orbiting the Earth">
+        <source src="./orbit.mp4" type="video/mp4">
+      </video>
     </div>
 
     <h2>Our technology partners</h2>
@@ -522,14 +374,14 @@
   <!-- 4. PRICING -->
   <section class="page" id="p-pricing">
     <h2>Implementation service pricing</h2>
-    <p class="note">Pricing is quoted after a requirements discussion, based on users, modules, customisation and integrations. Software licence cost is separate. Use these packages as a starting point.</p>
+    <p class="note">Pricing is quoted after a requirement discussion, based on users, modules, customisation and integrations. Software licence cost is separate. Use these packages as a starting point.</p>
     <div class="grid">
       <div class="card"><span class="pill">Starter</span><h3>Quick Start</h3><div class="price">Custom quote</div><ul><li>For small teams and simple workflows</li><li>Requirement analysis</li><li>Standard module configuration</li><li>Master data setup</li><li>User training</li><li>Go-live support</li></ul><a class="btn" href="#contact">Get a quote</a></div>
       <div class="card" style="border-color:var(--ac)"><span class="pill">Most popular</span><h3>Business Growth</h3><div class="price">Custom quote</div><ul><li>For growing SMEs and distributors</li><li>Everything in Quick Start</li><li>Data migration</li><li>Custom reports and dashboards</li><li>Workflow automation</li><li>GST and accounting configuration</li></ul><a class="btn" href="#contact">Get a quote</a></div>
       <div class="card"><span class="pill">Enterprise</span><h3>Enterprise Transformation</h3><div class="price">Custom quote</div><ul><li>For manufacturers and multi-location firms</li><li>Everything in Business Growth</li><li>Custom modules</li><li>API and third-party integrations</li><li>User acceptance testing</li><li>Hypercare after go-live</li></ul><a class="btn" href="#contact">Get a quote</a></div>
     </div>
     <h2>Support and AMC</h2>
-    <div class="card"><p>After go-live, we offer an Annual Maintenance Contract covering technical support, performance optimisation, and upgrade guidance. Support priority and response times are agreed in your contract.</p><a class="btn o" href="#contact">Discuss AMC</a></div>
+    <div class="card"><p>After go-live we offer an Annual Maintenance Contract covering technical support, performance optimisation, and upgrades guidance. Support priority and response times are agreed in your contract.</p><a class="btn o" href="#contact">Discuss AMC</a></div>
   </section>
 
   <!-- 5. CONTACT -->
@@ -569,38 +421,8 @@
       </div>
     </div>
   </section>
-  <!-- VtrixOrbit Chat Assistant -->
-
-<button id="vx-chat-button" type="button"
-        aria-label="Open VtrixOrbit chat">
-  💬 Chat with VtrixOrbit
-</button>
-
-<div id="vx-chat-window" role="dialog"
-     aria-label="VtrixOrbit ERP assistant"
-     aria-modal="false">
-
-  <div class="vx-chat-header">
-    <div>
-      <strong>VtrixOrbit Assistant</strong>
-      <small>● Online enquiry assistant</small>
-    </div>
-    <button id="vx-chat-close"
-            type="button"
-            aria-label="Close chat">×</button>
-  </div>
-
-  <div id="vx-chat-messages"
-       aria-live="polite"></div>
-
-  <div class="vx-chat-options"
-       id="vx-chat-options"></div>
-
-</div>
 
   <footer>© <span id="year"></span> VtrixOrbit Technologies • Consult • Implement • Integrate • Optimize<br>Aasaan ERP and Solver Solutions are products of their respective owners.</footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script>
     // Add your deployed Google Apps Script Web App URL between the quotes.
     // Leave blank to use the WhatsApp enquiry fallback.
@@ -754,503 +576,6 @@
       });
     }
 
-    // Four independent 3D elliptical orbits, each with a satellite and readable service label.
-    
-// Four independent 3D elliptical orbits around VtrixOrbit.
-function initOrbit() {
-  var canvas = byId("cv");
-  var status = byId("record-status");
-  var recButton = byId("record-orbit");
-
-  if (!canvas || !window.THREE) {
-    if (status) status.textContent = "3D animation could not load.";
-    return;
-  }
-
-  try {
-    var renderer = new THREE.WebGLRenderer({
-      canvas: canvas,
-      alpha: true,
-      antialias: true,
-      preserveDrawingBuffer: true
-    });
-
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 2)
-    );
-    renderer.outputEncoding = THREE.sRGBEncoding;
-
-    var scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030b22);
-    scene.fog = new THREE.FogExp2(0x030b22, 0.012);
-
-    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 0, 13.5);
-
-    // Lighting
-    scene.add(new THREE.AmbientLight(0x829fff, 1.3));
-
-    var blueLight = new THREE.PointLight(0x24aaff, 3, 35);
-    blueLight.position.set(-5, 5, 7);
-    scene.add(blueLight);
-
-    var violetLight = new THREE.PointLight(0x914cff, 2.5, 35);
-    violetLight.position.set(5, -4, -4);
-    scene.add(violetLight);
-
-    // Background stars
-    var starPositions = [];
-
-    for (var i = 0; i < 1200; i++) {
-      var radius = THREE.MathUtils.randFloat(9, 25);
-      var angle = Math.random() * Math.PI * 2;
-
-      starPositions.push(
-        Math.cos(angle) * radius,
-        Math.sin(angle) * radius,
-        THREE.MathUtils.randFloatSpread(20)
-      );
-    }
-
-    var starGeometry = new THREE.BufferGeometry();
-    starGeometry.setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(starPositions, 3)
-    );
-
-    var stars = new THREE.Points(
-      starGeometry,
-      new THREE.PointsMaterial({
-        color: 0x9fcaff,
-        size: 0.045,
-        transparent: true,
-        opacity: 0.9
-      })
-    );
-
-    scene.add(stars);
-
-    // Central VtrixOrbit planet
-    var planetGroup = new THREE.Group();
-    scene.add(planetGroup);
-
-    var planet = new THREE.Mesh(
-      new THREE.SphereGeometry(2, 80, 80),
-      new THREE.MeshStandardMaterial({
-        color: 0x174eaa,
-        metalness: 0.4,
-        roughness: 0.38,
-        emissive: 0x09285f,
-        emissiveIntensity: 0.8
-      })
-    );
-
-    planetGroup.add(planet);
-
-    // Planet wireframe
-    var wire = new THREE.Mesh(
-      new THREE.SphereGeometry(2.035, 48, 48),
-      new THREE.MeshBasicMaterial({
-        color: 0x55caff,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.15
-      })
-    );
-
-    planetGroup.add(wire);
-
-    // Glowing atmosphere
-    var atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(2.15, 64, 64),
-      new THREE.MeshBasicMaterial({
-        color: 0x268cff,
-        transparent: true,
-        opacity: 0.12,
-        side: THREE.BackSide
-      })
-    );
-
-    planetGroup.add(atmosphere);
-
-    // VtrixOrbit brand texture
-    var brandCanvas = document.createElement("canvas");
-    brandCanvas.width = 1024;
-    brandCanvas.height = 420;
-
-    var ctx = brandCanvas.getContext("2d");
-    ctx.clearRect(0, 0, 1024, 420);
-
-    // Orbit logo symbol
-    ctx.save();
-    ctx.translate(512, 105);
-    ctx.rotate(-0.3);
-    ctx.strokeStyle = "#32caff";
-    ctx.lineWidth = 13;
-    ctx.shadowColor = "#28aaff";
-    ctx.shadowBlur = 25;
-
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 105, 30, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(-38, 22);
-    ctx.lineTo(5, -45);
-    ctx.lineTo(48, 22);
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.textAlign = "center";
-    ctx.shadowColor = "#28aaff";
-    ctx.shadowBlur = 22;
-    ctx.font = "bold 92px Arial";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText("VtrixOrbit", 512, 275);
-
-    ctx.font = "bold 33px Arial";
-    ctx.fillStyle = "#bfeaff";
-    ctx.shadowBlur = 10;
-    ctx.fillText("T E C H N O L O G I E S", 512, 335);
-
-    var brandTexture = new THREE.CanvasTexture(brandCanvas);
-    brandTexture.encoding = THREE.sRGBEncoding;
-
-    var brand = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.25, 1.34),
-      new THREE.MeshBasicMaterial({
-        map: brandTexture,
-        transparent: true,
-        depthWrite: false
-      })
-    );
-
-    brand.position.set(0, 0, 2.02);
-    planetGroup.add(brand);
-
-    // Four independent orbital services
-    var services = [
-      {
-        name: "ERP IMPLEMENTATION",
-        color: 0x24caff,
-        a: 3.7,
-        b: 2.35,
-        tilt: 0.24,
-        phase: 0.3,
-        speed: 0.42
-      },
-      {
-        name: "ERP CONSULTING",
-        color: 0x4d8cff,
-        a: 4.15,
-        b: 2.65,
-        tilt: -0.36,
-        phase: 2.0,
-        speed: -0.32
-      },
-      {
-        name: "ERP CUSTOMISATION",
-        color: 0x9a61ff,
-        a: 3.55,
-        b: 2.85,
-        tilt: 0.58,
-        phase: 3.8,
-        speed: 0.36
-      },
-      {
-        name: "INTEGRATION & SUPPORT",
-        color: 0x3be1ff,
-        a: 4.45,
-        b: 2.1,
-        tilt: -0.62,
-        phase: 5.0,
-        speed: -0.28
-      }
-    ];
-
-    var orbiters = [];
-
-    // Create readable service labels
-    function makeLabel(text) {
-      var labelCanvas = document.createElement("canvas");
-      labelCanvas.width = 900;
-      labelCanvas.height = 150;
-
-      var labelCtx = labelCanvas.getContext("2d");
-      labelCtx.font = "bold 42px Arial";
-      labelCtx.textAlign = "center";
-      labelCtx.textBaseline = "middle";
-      labelCtx.fillStyle = "#ffffff";
-      labelCtx.shadowColor = "#38aaff";
-      labelCtx.shadowBlur = 20;
-      labelCtx.fillText(text, 450, 75);
-
-      var texture = new THREE.CanvasTexture(labelCanvas);
-      texture.encoding = THREE.sRGBEncoding;
-
-      var sprite = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-          map: texture,
-          transparent: true,
-          depthTest: false
-        })
-      );
-
-      sprite.scale.set(3.8, 0.64, 1);
-      return sprite;
-    }
-
-    // Build four satellites and their elliptical paths
-    services.forEach(function (service, index) {
-      var orbit = new THREE.Group();
-
-      orbit.rotation.set(
-        service.tilt,
-        index * 0.78,
-        index * 0.42
-      );
-
-      scene.add(orbit);
-
-      // Elliptical orbital path
-      var points = [];
-
-      for (var j = 0; j <= 240; j++) {
-        var angle = (j / 240) * Math.PI * 2;
-
-        points.push(
-          new THREE.Vector3(
-            service.a * Math.cos(angle),
-            service.b * Math.sin(angle),
-            0
-          )
-        );
-      }
-
-      var curve = new THREE.CatmullRomCurve3(
-        points,
-        true,
-        "centripetal"
-      );
-
-      var path = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, 240, 0.018, 8, true),
-        new THREE.MeshBasicMaterial({
-          color: service.color,
-          transparent: true,
-          opacity: 0.85
-        })
-      );
-
-      orbit.add(path);
-
-      var glow = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, 240, 0.065, 8, true),
-        new THREE.MeshBasicMaterial({
-          color: service.color,
-          transparent: true,
-          opacity: 0.13
-        })
-      );
-
-      orbit.add(glow);
-
-      // Satellite body
-      var satellite = new THREE.Group();
-
-      var body = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42, 0.34, 0.38),
-        new THREE.MeshStandardMaterial({
-          color: 0xd7efff,
-          metalness: 0.85,
-          roughness: 0.2,
-          emissive: service.color,
-          emissiveIntensity: 0.3
-        })
-      );
-
-      satellite.add(body);
-
-      // Solar panels
-      var panelMaterial = new THREE.MeshStandardMaterial({
-        color: 0x1459a8,
-        metalness: 0.6,
-        roughness: 0.25,
-        emissive: 0x0b3b82,
-        emissiveIntensity: 0.4
-      });
-
-      [-1, 1].forEach(function (side) {
-        var panel = new THREE.Mesh(
-          new THREE.BoxGeometry(0.65, 0.3, 0.045),
-          panelMaterial
-        );
-
-        panel.position.x = side * 0.57;
-        satellite.add(panel);
-
-        var grid = new THREE.GridHelper(
-          0.6, 4, 0x79dfff, 0x3268b5
-        );
-
-        grid.rotation.x = Math.PI / 2;
-        grid.position.set(side * 0.57, 0, 0.03);
-        satellite.add(grid);
-      });
-
-      var label = makeLabel(service.name);
-      label.position.set(0, 0.85, 0);
-      satellite.add(label);
-
-      var satelliteLight = new THREE.PointLight(
-        service.color, 1.5, 3
-      );
-
-      satellite.add(satelliteLight);
-      orbit.add(satellite);
-
-      orbiters.push({
-        satellite: satellite,
-        service: service
-      });
-    });
-
-    // Responsive canvas
-    function resizeOrbit() {
-      var width = Math.max(canvas.clientWidth, 1);
-      var height = Math.max(canvas.clientHeight, 1);
-
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    }
-
-    resizeOrbit();
-    window.addEventListener("resize", resizeOrbit);
-
-    // Continuous animation
-    var clock = new THREE.Clock();
-    var elapsed = 0;
-
-    var reducedMotion =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function animate() {
-      requestAnimationFrame(animate);
-
-      if (document.hidden) return;
-
-      var delta = Math.min(clock.getDelta(), 0.05);
-
-      if (!reducedMotion) {
-        elapsed += delta;
-      }
-
-      planet.rotation.y = elapsed * 0.12;
-      wire.rotation.y = -elapsed * 0.08;
-      wire.rotation.x = elapsed * 0.04;
-      stars.rotation.z = elapsed * 0.003;
-
-      orbiters.forEach(function (item) {
-        var service = item.service;
-        var angle = service.phase + elapsed * service.speed;
-
-        item.satellite.position.set(
-          service.a * Math.cos(angle),
-          service.b * Math.sin(angle),
-          0
-        );
-
-        item.satellite.rotation.y = elapsed * 0.7;
-        item.satellite.rotation.z = Math.sin(angle) * 0.18;
-      });
-
-      renderer.render(scene, camera);
-    }
-
-    animate();
-
-    // Record 15-second animation as WebM video
-    if (
-      recButton &&
-      canvas.captureStream &&
-      window.MediaRecorder
-    ) {
-      recButton.addEventListener("click", function () {
-        if (recButton.disabled) return;
-
-        var stream = canvas.captureStream(30);
-
-        var mime = MediaRecorder.isTypeSupported(
-          "video/webm;codecs=vp9"
-        )
-          ? "video/webm;codecs=vp9"
-          : "video/webm";
-
-        var recorder = new MediaRecorder(stream, {
-          mimeType: mime,
-          videoBitsPerSecond: 6500000
-        });
-
-        var chunks = [];
-
-        recorder.ondataavailable = function (event) {
-          if (event.data && event.data.size) {
-            chunks.push(event.data);
-          }
-        };
-
-        recorder.onstop = function () {
-          var blob = new Blob(chunks, { type: "video/webm" });
-          var url = URL.createObjectURL(blob);
-          var link = document.createElement("a");
-
-          link.href = url;
-          link.download = "VtrixOrbit-ERP-Showcase.webm";
-          link.click();
-
-          setTimeout(function () {
-            URL.revokeObjectURL(url);
-          }, 30000);
-
-          stream.getTracks().forEach(function (track) {
-            track.stop();
-          });
-
-          recButton.disabled = false;
-          recButton.textContent = "Record 15-second video";
-
-          status.textContent = "Video recording completed.";
-        };
-
-        recButton.disabled = true;
-        recButton.textContent = "Recording...";
-        status.textContent = "Recording your 3D showcase...";
-
-        recorder.start();
-
-        setTimeout(function () {
-          if (recorder.state !== "inactive") {
-            recorder.stop();
-          }
-        }, 15000);
-      });
-    } else if (recButton) {
-      recButton.disabled = true;
-      status.textContent =
-        "Video recording is not supported in this browser.";
-    }
-
-  } catch (error) {
-    console.error("Orbit animation error:", error);
-
-    if (status) {
-      status.textContent =
-        "3D animation error. Please check browser console.";
-    }
-  }
-}
     document.addEventListener("DOMContentLoaded", function () {
       initContent();
       initForm();
@@ -1258,8 +583,11 @@ function initOrbit() {
       window.addEventListener("hashchange", route);
       route();
 
-      // The Three.js script is deferred; DOMContentLoaded runs after deferred scripts.
-      initOrbit();
+      var video = byId("orbit");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        video.removeAttribute("autoplay");
+        video.pause();
+      }
 
       if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
         navigator.serviceWorker.register("./sw.js").catch(function (error) {
@@ -1268,149 +596,6 @@ function initOrbit() {
       }
     });
   </script>
-  
-// VtrixOrbit guided ERP chatbot
-
-(function () {
-  var openBtn = document.getElementById("vx-chat-button");
-  var closeBtn = document.getElementById("vx-chat-close");
-  var chat = document.getElementById("vx-chat-window");
-  var messages = document.getElementById("vx-chat-messages");
-  var options = document.getElementById("vx-chat-options");
-
-  if (!openBtn || !chat || !messages || !options) return;
-
-  var WA = "918140633796";
-
-  var topics = {
-    "ERP Consulting":
-      "Our ERP consulting service includes business process analysis, ERP selection, workflow planning and digital transformation.",
-
-    "ERP Implementation":
-      "We help with requirement analysis, ERP configuration, data migration, testing, user training and go-live.",
-
-    "ERP Customisation":
-      "We provide custom workflows, modules, reports, dashboards and business-specific enhancements.",
-
-    "Integration & Support":
-      "We help integrate CRM, accounting, HRMS and third-party applications. We also provide training and ongoing support.",
-
-    "Aasaan ERP Products":
-      "We work with Aasaan ERP solutions for manufacturing, inventory, procurement, finance, CRM and business management.",
-
-    "Solver Solutions Products":
-      "We partner with Solver Solutions for business software, including Speed Plus 9 and i-Genius 2.0."
-  };
-
-  function addMessage(text, type) {
-    var div = document.createElement("div");
-    div.className = "vx-message " + type;
-    div.textContent = text;
-    messages.appendChild(div);
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  function showOptions(items) {
-    options.replaceChildren();
-
-    items.forEach(function (item) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.textContent = item;
-
-      button.addEventListener("click", function () {
-        selectOption(item);
-      });
-
-      options.appendChild(button);
-    });
-  }
-
-  function welcome() {
-    addMessage(
-      "Hello! Welcome to VtrixOrbit Technologies. 👋\n\nI am your ERP enquiry assistant. How can I help your business?",
-      "vx-bot"
-    );
-
-    showOptions([
-      "ERP Consulting",
-      "ERP Implementation",
-      "ERP Customisation",
-      "Integration & Support",
-      "Aasaan ERP Products",
-      "Solver Solutions Products",
-      "Talk to Our Team"
-    ]);
-  }
-
-  function selectOption(choice) {
-    addMessage(choice, "vx-user");
-
-    if (topics[choice]) {
-      addMessage(
-        topics[choice] +
-        "\n\nWould you like to discuss your business requirements with our team?",
-        "vx-bot"
-      );
-
-      showOptions([
-        "Request a Demo",
-        "Talk to Our Team",
-        "Main Menu"
-      ]);
-
-    } else if (choice === "Request a Demo") {
-      addMessage(
-        "Great! Our team can understand your requirements and arrange a suitable product demonstration.",
-        "vx-bot"
-      );
-
-      showOptions([
-        "Talk to Our Team",
-        "Main Menu"
-      ]);
-
-    } else if (choice === "Talk to Our Team") {
-      addMessage(
-        "Connect with our team on WhatsApp to discuss your ERP requirements.",
-        "vx-bot"
-      );
-
-      showOptions([
-        "Continue on WhatsApp",
-        "Main Menu"
-      ]);
-
-    } else if (choice === "Continue on WhatsApp") {
-      var message =
-        "Hello VtrixOrbit Technologies! I visited your website and would like to discuss ERP solutions for my business.";
-
-      window.open(
-        "https://wa.me/" + WA + "?text=" +
-        encodeURIComponent(message),
-        "_blank",
-        "noopener"
-      );
-
-      showOptions(["Main Menu"]);
-
-    } else if (choice === "Main Menu") {
-      welcome();
-    }
-  }
-
-  openBtn.addEventListener("click", function () {
-    chat.classList.add("open");
-
-    if (!messages.children.length) {
-      welcome();
-    }
-  });
-
-  closeBtn.addEventListener("click", function () {
-    chat.classList.remove("open");
-  });
-
-})();
+  <script src="./chat.js"></script>
 </body>
 </html>

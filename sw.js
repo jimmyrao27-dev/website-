@@ -3,13 +3,15 @@
 */
 "use strict";
 
-var CACHE_NAME = "vtrixorbit-shell-v3";
+var CACHE_NAME = "vtrixorbit-shell-v5";
 var APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./Logo.png",
   "./vtrixorbit-banner.jpg",
+  "./orbit-poster.jpg",
+  "./chat.js",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -48,6 +50,7 @@ self.addEventListener("fetch", function (event) {
   // (for example, the Google Apps Script form endpoint and Three.js CDN) pass
   // directly to the network.
   if (request.method !== "GET") return;
+  if (request.headers.has("range")) return; // let video stream from the network
 
   var requestUrl = new URL(request.url);
   if (requestUrl.origin !== self.location.origin) return;
