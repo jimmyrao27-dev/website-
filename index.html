@@ -130,7 +130,16 @@
       min-height: min(72vh, 680px);
     }
 
-    #cv { width: 100%; height: clamp(300px, 38vw, 460px); display: block; }
+    #cv { width: 100%; height: clamp(420px, 56vw, 650px); display: block; }
+    .orbit-wrap { position:relative; width:100%; min-width:0; overflow:hidden; border:1px solid rgba(75,154,255,.24); border-radius:22px; background:radial-gradient(ellipse at 50% 48%,#102b67 0%,#071638 48%,#020817 100%); box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 55px rgba(42,111,255,.12); }
+    .orbit-caption { position:absolute; z-index:2; top:20px; left:24px; right:24px; text-align:center; pointer-events:none; }
+    .orbit-caption h2 { margin:4px 0 0; font-size:clamp(22px,3vw,34px); }
+    .orbit-caption p { margin:0; }
+    .orbit-controls { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; padding:0 16px 18px; }
+    .orbit-controls .btn { margin:0; }
+    .orbit-wrap:after { content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(1,5,18,.4) 100%); }
+    @media(max-width:800px){#cv{height:460px}.orbit-caption{top:14px}.orbit-caption p{font-size:13px}}
+    @media(max-width:420px){#cv{height:390px}.orbit-wrap{border-radius:14px}.orbit-controls{padding-bottom:14px}}
 
     h1 {
       max-width: 14ch;
@@ -334,7 +343,11 @@
         <a class="btn o" href="#about">Explore Products</a>
         <p><b>One Dashboard. One Business Solution.</b><br>Save Time, Work Smarter, Grow Faster.</p>
       </div>
-      <canvas id="cv" aria-label="Animated 3D orbit illustration"></canvas>
+      <div class="orbit-wrap">
+        <div class="orbit-caption"><span class="tag">VTRIXORBIT TECHNOLOGIES</span><h2>Four services. <span class="g">One connected orbit.</span></h2><p class="note">Explore our ERP consulting, implementation, customisation and integration capabilities.</p></div>
+        <canvas id="cv" aria-label="Three-dimensional VtrixOrbit planet with four moving service satellites"></canvas>
+        <div class="orbit-controls"><button class="btn" id="record-orbit" type="button">Record 15-second video</button><span id="record-status" class="note" role="status" aria-live="polite">Watch the orbital system in motion.</span></div>
+      </div>
     </div>
 
     <div class="card" style="margin:10px auto 28px;max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
@@ -585,115 +598,109 @@
       });
     }
 
-    // Three.js hero animation. The rest of the website remains usable if the CDN
-    // or WebGL is unavailable.
+    // Four independent 3D elliptical orbits, each with a satellite and readable service label.
     function initOrbit() {
       var canvas = byId("cv");
       if (!canvas || !window.THREE) return;
-
       try {
-        var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
         var scene = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-        camera.position.z = 9;
+        scene.fog = new THREE.FogExp2(0x030b22, 0.025);
+        var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+        camera.position.set(0, 0.25, 13.5);
+        scene.add(new THREE.AmbientLight(0x829fff, 1.15));
+        var key = new THREE.PointLight(0x8bdcff, 2.4, 40); key.position.set(-4,5,7); scene.add(key);
+        var rim = new THREE.PointLight(0x794cff, 2.1, 35); rim.position.set(5,-3,-4); scene.add(rim);
 
-        scene.add(new THREE.AmbientLight(0x6688ff, 0.7));
-        var light = new THREE.PointLight(0xffffff, 1.4);
-        light.position.set(5, 5, 8);
-        scene.add(light);
+        // Star field.
+        var starPos=[];
+        for(var s=0;s<950;s++){var rr=THREE.MathUtils.randFloat(9,25), aa=Math.random()*Math.PI*2, zz=THREE.MathUtils.randFloatSpread(22);starPos.push(Math.cos(aa)*rr,Math.sin(aa)*rr,zz);}
+        var starGeo=new THREE.BufferGeometry();starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));
+        scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9fcaff,size:.035,transparent:true,opacity:.8})));
 
-        var group = new THREE.Group();
-        scene.add(group);
+        var planetGroup=new THREE.Group();scene.add(planetGroup);
+        var planet=new THREE.Mesh(new THREE.SphereGeometry(2.0,72,72),new THREE.MeshStandardMaterial({color:0x1a55ae,metalness:.32,roughness:.48,emissive:0x071b52,emissiveIntensity:.65}));
+        planetGroup.add(planet);
+        var wire=new THREE.Mesh(new THREE.SphereGeometry(2.035,40,40),new THREE.MeshBasicMaterial({color:0x55caff,wireframe:true,transparent:true,opacity:.12}));planetGroup.add(wire);
+        var atmosphere=new THREE.Mesh(new THREE.SphereGeometry(2.13,64,64),new THREE.MeshBasicMaterial({color:0x268cff,transparent:true,opacity:.09,side:THREE.BackSide}));planetGroup.add(atmosphere);
 
-        var core = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(1.5, 1),
-          new THREE.MeshStandardMaterial({ color: 0x1a4fd0, metalness: 0.6, roughness: 0.25, flatShading: true })
-        );
-        group.add(core);
+        // Company identity is rendered into a texture on the front of the central globe.
+        var brandCanvas=document.createElement("canvas");brandCanvas.width=1024;brandCanvas.height=420;
+        var bctx=brandCanvas.getContext("2d");bctx.clearRect(0,0,1024,420);
+        bctx.textAlign="center";bctx.shadowColor="#28aaff";bctx.shadowBlur=22;
+        bctx.font="700 94px Arial";bctx.fillStyle="#f5fbff";bctx.fillText("VtrixOrbit",512,190);
+        bctx.font="700 34px Arial";bctx.letterSpacing="12px";bctx.fillStyle="#bfeaff";bctx.fillText("T E C H N O L O G I E S",512,252);
+        var brandTex=new THREE.CanvasTexture(brandCanvas);brandTex.encoding=THREE.sRGBEncoding;
+        var brand=new THREE.Mesh(new THREE.PlaneGeometry(3.25,1.34),new THREE.MeshBasicMaterial({map:brandTex,transparent:true,depthWrite:false}));
+        brand.position.set(0,0,2.02);planetGroup.add(brand);
 
-        var wire = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(1.75, 1),
-          new THREE.MeshBasicMaterial({ color: 0x5fd0ff, wireframe: true, transparent: true, opacity: 0.35 })
-        );
-        group.add(wire);
-
-        // Elliptical orbit path. The satellite uses the same ellipse coordinates,
-        // so it stays precisely on the visible orbit instead of drifting away.
-        var orbitPoints = [];
-        var orbitA = 3.05;
-        var orbitB = 1.62;
-        for (var oi = 0; oi <= 160; oi++) {
-          var oa = (oi / 160) * Math.PI * 2;
-          orbitPoints.push(new THREE.Vector3(orbitA * Math.cos(oa), orbitB * Math.sin(oa), 0));
+        var services=[
+          {name:"ERP IMPLEMENTATION",color:0x24caff,a:3.7,b:2.35,tilt:0.24,phase:0.3,speed:.42},
+          {name:"ERP CONSULTING",color:0x4d8cff,a:4.15,b:2.65,tilt:-0.36,phase:2.0,speed:-.32},
+          {name:"ERP CUSTOMISATION",color:0x9a61ff,a:3.55,b:2.85,tilt:0.58,phase:3.8,speed:.36},
+          {name:"INTEGRATION & SUPPORT",color:0x3be1ff,a:4.45,b:2.1,tilt:-0.62,phase:5.0,speed:-.28}
+        ];
+        var orbiters=[];
+        function makeLabel(text,color){
+          var c=document.createElement("canvas");c.width=768;c.height=128;var x=c.getContext("2d");
+          x.font="700 38px Arial";x.textAlign="center";x.textBaseline="middle";
+          x.shadowColor="#54baff";x.shadowBlur=18;x.fillStyle="#ffffff";x.fillText(text,384,64);
+          var tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;
+          var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+          sp.scale.set(3.3,.55,1);return sp;
         }
-        var orbitCurve = new THREE.CatmullRomCurve3(orbitPoints, true, "centripetal");
-        var ring = new THREE.Mesh(
-          new THREE.TubeGeometry(orbitCurve, 180, 0.045, 10, true),
-          new THREE.MeshBasicMaterial({ color: 0x4c63ff })
-        );
-        ring.rotation.set(1.12, 0.22, -0.12);
-        group.add(ring);
+        services.forEach(function(svc,index){
+          var orbit=new THREE.Group();orbit.rotation.set(svc.tilt,index*.78, index*.42);scene.add(orbit);
+          var pts=[];for(var j=0;j<=220;j++){var ang=j/220*Math.PI*2;pts.push(new THREE.Vector3(svc.a*Math.cos(ang),svc.b*Math.sin(ang),0));}
+          var curve=new THREE.CatmullRomCurve3(pts,true,"centripetal");
+          var path=new THREE.Mesh(new THREE.TubeGeometry(curve,220,.018,6,true),new THREE.MeshBasicMaterial({color:svc.color,transparent:true,opacity:.82}));
+          orbit.add(path);
+          var glow=new THREE.Mesh(new THREE.TubeGeometry(curve,220,.055,6,true),new THREE.MeshBasicMaterial({color:svc.color,transparent:true,opacity:.12}));
+          orbit.add(glow);
+          var satellite=new THREE.Group();
+          var body=new THREE.Mesh(new THREE.BoxGeometry(.38,.3,.34),new THREE.MeshStandardMaterial({color:0xc7e8ff,metalness:.8,roughness:.22,emissive:svc.color,emissiveIntensity:.22}));
+          satellite.add(body);
+          var panelMat=new THREE.MeshStandardMaterial({color:0x1459a8,metalness:.55,roughness:.28,emissive:0x0b3b82,emissiveIntensity:.3});
+          [-1,1].forEach(function(side){
+            var panel=new THREE.Mesh(new THREE.BoxGeometry(.62,.28,.045),panelMat);panel.position.x=side*.56;satellite.add(panel);
+            var grid=new THREE.GridHelper(.58,4,0x79dfff,0x3268b5);grid.rotation.x=Math.PI/2;grid.position.set(side*.56,0,.03);satellite.add(grid);
+          });
+          var label=makeLabel(svc.name,svc.color);label.position.set(0,.78,0);satellite.add(label);
+          var glowDot=new THREE.PointLight(svc.color,1.2,3);satellite.add(glowDot);
+          orbit.add(satellite);
+          orbiters.push({orbit:orbit,satellite:satellite,svc:svc});
+        });
 
-        var orb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.25, 28, 28),
-          new THREE.MeshStandardMaterial({ color: 0x5fd0ff, emissive: 0x2f8cff, emissiveIntensity: 0.8 })
-        );
-        group.add(orb);
-
-        var positions = [];
-        for (var i = 0; i < 400; i++) {
-          positions.push((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 14, (Math.random() - 0.5) * 12);
+        var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var clock=new THREE.Clock(), elapsed=0, raf=0;
+        function resize(){var w=Math.max(canvas.clientWidth,1),h=Math.max(canvas.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+        resize();window.addEventListener("resize",resize,{passive:true});
+        function animate(){
+          raf=requestAnimationFrame(animate);
+          if(document.hidden)return;
+          var dt=Math.min(clock.getDelta(),.05);if(!reduced)elapsed+=dt;
+          planet.rotation.y=elapsed*.11;wire.rotation.y=-elapsed*.07;wire.rotation.x=elapsed*.035;
+          orbiters.forEach(function(o){var a=o.svc.phase+elapsed*o.svc.speed;o.satellite.position.set(o.svc.a*Math.cos(a),o.svc.b*Math.sin(a),0);o.satellite.rotation.y=elapsed*.7;o.satellite.rotation.z=Math.sin(a)*.18;});
+          renderer.render(scene,camera);
         }
-        var particleGeometry = new THREE.BufferGeometry();
-        particleGeometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-        scene.add(new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0x9fd0ff, size: 0.05 })));
+        animate();
 
-        var mouseX = 0, mouseY = 0;
-        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        document.addEventListener("mousemove", function (event) {
-          mouseX = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
-          mouseY = event.clientY / Math.max(window.innerHeight, 1) - 0.5;
-        }, { passive: true });
-
-        function resize() {
-          var width = Math.max(canvas.clientWidth, 1);
-          var height = Math.max(canvas.clientHeight, 1);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setSize(width, height, false);
-          camera.aspect = width / height;
-          camera.updateProjectionMatrix();
-        }
-
-        resize();
-        window.addEventListener("resize", resize, { passive: true });
-
-        var tick = 0;
-        function animate() {
-          if (document.hidden) {
-            window.requestAnimationFrame(animate);
-            return;
-          }
-
-          if (!reducedMotion) {
-            tick += 0.012;
-            core.rotation.y += 0.006;
-            core.rotation.x += 0.003;
-            wire.rotation.y -= 0.004;
-            var orbitAngle = tick;
-            orb.position.set(orbitA * Math.cos(orbitAngle), orbitB * Math.sin(orbitAngle), 0);
-            group.rotation.y += (mouseX * 1.2 - group.rotation.y) * 0.04;
-            group.rotation.x += (mouseY * 0.8 - group.rotation.x) * 0.04;
-          }
-
-          renderer.render(scene, camera);
-          window.requestAnimationFrame(animate);
-        }
-
-        window.requestAnimationFrame(animate);
-      } catch (error) {
-        console.warn("The 3D hero animation could not be started:", error);
-      }
+        // Record the actual rendered 3D canvas as a 15-second WebM brand video.
+        var recButton=byId("record-orbit"), status=byId("record-status");
+        if(recButton&&canvas.captureStream&&window.MediaRecorder){
+          recButton.addEventListener("click",function(){
+            if(recButton.disabled)return;
+            var stream=canvas.captureStream(30),mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+            var recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000}),chunks=[];
+            recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
+            recorder.onstop=function(){var blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="VtrixOrbit-ERP-Orbital-Showcase.webm";a.click();setTimeout(function(){URL.revokeObjectURL(url);},30000);stream.getTracks().forEach(function(t){t.stop();});recButton.disabled=false;recButton.textContent="Record 15-second video";status.textContent="Your 3D brand video has been downloaded.";};
+            recButton.disabled=true;recButton.textContent="Recording…";status.textContent="Recording the animated 3D orbital showcase (15 seconds).";recorder.start();
+            setTimeout(function(){if(recorder.state!=="inactive")recorder.stop();},15000);
+          });
+        } else if(recButton){recButton.disabled=true;status.textContent="Video recording is not supported in this browser. The 3D animation will still play."; }
+      } catch(error){console.warn("3D orbital animation could not start:",error);}
     }
 
     document.addEventListener("DOMContentLoaded", function () {
