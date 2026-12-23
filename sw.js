@@ -3,7 +3,7 @@
 */
 "use strict";
 
-var CACHE_NAME = "vtrixorbit-shell-v2";
+var CACHE_NAME = "vtrixorbit-shell-v3";
 var APP_SHELL = [
   "./",
   "./index.html",

@@ -1,4 +1,4 @@
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -48,7 +48,7 @@ html = r'''<!DOCTYPE html>
       top: env(safe-area-inset-top, 0px);
       z-index: 10;
       display: flex;
-      align-items: centre;
+      align-items: center;
       gap: 18px;
       flex-wrap: wrap;
       padding: 10px 5vw;
@@ -60,7 +60,7 @@ html = r'''<!DOCTYPE html>
 
     .logo {
       display: flex;
-      align-items: centre;
+      align-items: center;
       flex: 0 0 auto;
       padding: 3px 8px;
       background: #fff;
@@ -106,28 +106,32 @@ html = r'''<!DOCTYPE html>
     }
 
     .vx-banner {
-      width: 100%;
-      aspect-ratio: 1672 / 941;
-      margin: 18px 0 16px;
-      border-radius: 16px;
+      width: min(100%, 1120px);
+      height: clamp(64px, 10vw, 118px);
+      margin: 12px auto 8px;
+      border-radius: 14px;
       background: #020b24 url("./vtrixorbit-banner.jpg") center / contain no-repeat;
     }
 
     .hero {
       position: relative;
       display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+      gap: clamp(12px, 2.5vw, 34px);
       align-items: center;
-      min-height: 78vh;
+      width: min(100%, 1120px);
+      margin: 0 auto;
+      min-height: min(72vh, 680px);
     }
 
-    #cv { width: 100%; height: 440px; display: block; }
+    #cv { width: 100%; height: clamp(300px, 38vw, 460px); display: block; }
 
     h1 {
-      font-size: clamp(30px, 5vw, 52px);
-      line-height: 1.15;
-      margin: .2em 0;
+      max-width: 14ch;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      margin: .2em 0 .32em;
     }
 
     h2 { font-size: clamp(24px, 3.5vw, 36px); margin: 1.4em 0 .3em; }
@@ -137,7 +141,7 @@ html = r'''<!DOCTYPE html>
       background: linear-gradient(90deg, var(--ac), var(--ac2));
       -webkit-background-clip: text;
       background-clip: text;
-      colour: transparent;
+      color: transparent;
     }
 
     .tag {
@@ -379,7 +383,7 @@ html = r'''<!DOCTYPE html>
           📞 <a href="tel:+918140633796">+91 8140633796</a><br>🌍 India</p>
         <div class="soc">
           <a title="Facebook" aria-label="Facebook" style="background:#1877f2" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1JqZ3Xqaj9/"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-.9.4-1.7 1.8-1.7h1.5V4.1S15.5 3.9 14.3 3.9c-2.6 0-4.1 1.5-4.1 4.2v2.6H7.5V14h2.7v8z"/></svg></a>
-          <a title="Instagram" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a03f,#e1306c,#5b51d8)" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/vtrixorbittechnologies?utm_source=qr&amp;knvt=aDh2NG9xODdjMzB1"><svg viewBox="0 0 24 24"><pat,h d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3upgrade 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
+          <a title="Instagram" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a03f,#e1306c,#5b51d8)" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/vtrixorbittechnologies?utm_source=qr&amp;knvt=aDh2NG9xODdjMzB1"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.5 5.8a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg></a>
           <a title="WhatsApp" aria-label="WhatsApp" style="background:#25d366" target="_blank" rel="noopener noreferrer" href="https://wa.me/918140633796"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
           <a title="LinkedIn" aria-label="LinkedIn" style="background:#0a66c2" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/vtrixorbit-technologies-b3134a418?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"><svg viewBox="0 0 24 24"><path d="M4.5 8.5h3.8V20H4.5zM6.4 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10.5 8.5h3.6v1.6c.5-1 1.8-1.9 3.7-1.9 3.9 0 4.7 2.6 4.7 5.9V20h-3.8v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20h-3.8z"/></svg></a>
         </div>
@@ -594,16 +598,25 @@ html = r'''<!DOCTYPE html>
         );
         group.add(wire);
 
+        // Elliptical orbit path. The satellite uses the same ellipse coordinates,
+        // so it stays precisely on the visible orbit instead of drifting away.
+        var orbitPoints = [];
+        var orbitA = 3.05;
+        var orbitB = 1.62;
+        for (var oi = 0; oi <= 160; oi++) {
+          var oa = (oi / 160) * Math.PI * 2;
+          orbitPoints.push(new THREE.Vector3(orbitA * Math.cos(oa), orbitB * Math.sin(oa), 0));
+        }
+        var orbitCurve = new THREE.CatmullRomCurve3(orbitPoints, true, "centripetal");
         var ring = new THREE.Mesh(
-          new THREE.TorusGeometry(3, 0.05, 16, 120),
-          new THREE.MeshBasicMaterial({ color: 0x2f8cff })
+          new THREE.TubeGeometry(orbitCurve, 180, 0.045, 10, true),
+          new THREE.MeshBasicMaterial({ color: 0x4c63ff })
         );
-        ring.rotation.x = 1.2;
-        ring.rotation.y = 0.3;
+        ring.rotation.set(1.12, 0.22, -0.12);
         group.add(ring);
 
         var orb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.28, 24, 24),
+          new THREE.SphereGeometry(0.25, 28, 28),
           new THREE.MeshStandardMaterial({ color: 0x5fd0ff, emissive: 0x2f8cff, emissiveIntensity: 0.8 })
         );
         group.add(orb);
@@ -648,7 +661,8 @@ html = r'''<!DOCTYPE html>
             core.rotation.y += 0.006;
             core.rotation.x += 0.003;
             wire.rotation.y -= 0.004;
-            orb.position.set(Math.cos(tick) * 3 * Math.cos(0.3), Math.sin(tick) * 3 * Math.sin(1.2), Math.sin(tick) * 1.5);
+            var orbitAngle = tick;
+            orb.position.set(orbitA * Math.cos(orbitAngle), orbitB * Math.sin(orbitAngle), 0);
             group.rotation.y += (mouseX * 1.2 - group.rotation.y) * 0.04;
             group.rotation.x += (mouseY * 0.8 - group.rotation.x) * 0.04;
           }
@@ -682,110 +696,3 @@ html = r'''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-sw = r'''/* VtrixOrbit Technologies - service worker
-   Versioned cache with a small offline app shell.
-*/
-"use strict";
-
-var CACHE_NAME = "vtrixorbit-shell-v2";
-var APP_SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./Logo.png",
-  "./vtrixorbit-banner.jpg",
-  "./icon-192.png",
-  "./icon-512.png"
-];
-
-self.addEventListener("install", function (event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      // Cache available files individually so one missing optional asset
-      // does not prevent the service worker from installing.
-      return Promise.allSettled(APP_SHELL.map(function (url) {
-        return cache.add(url);
-      }));
-    }).then(function () {
-      return self.skipWaiting();
-    })
-  );
-});
-
-self.addEventListener("activate", function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (key) {
-        if (key !== CACHE_NAME) return caches.delete(key);
-        return Promise.resolve(false);
-      }));
-    }).then(function () {
-      return self.clients.claim();
-    })
-  );
-});
-
-self.addEventListener("fetch", function (event) {
-  var request = event.request;
-
-  // Only handle same-origin GET requests. Let POSTs and third-party requests
-  // (for example, the Google Apps Script form endpoint and Three.js CDN) pass
-  // directly to the network.
-  if (request.method !== "GET") return;
-
-  var requestUrl = new URL(request.url);
-  if (requestUrl.origin !== self.location.origin) return;
-
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).then(function (response) {
-        if (response && response.ok) {
-          var copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put("./index.html", copy);
-          });
-        }
-        return response;
-      }).catch(function () {
-        return caches.match("./index.html").then(function (cached) {
-          return cached || caches.match("./");
-        });
-      })
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then(function (cached) {
-      if (cached) return cached;
-
-      return fetch(request).then(function (response) {
-        if (response && response.ok && response.type === "basic") {
-          var copy = response.clone();
-          caches.open(CACHE_NAME).then(function (cache) {
-            cache.put(request, copy);
-          });
-        }
-        return response;
-      });
-    })
-  );
-});
-'''
-
-(out / "index.html").write_text(html, encoding="utf-8")
-(out / "sw.js").write_text(sw, encoding="utf-8")
-
-zip_path = Path("/mnt/data/vtrixorbit-corrected-files.zip")
-with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as z:
-    z.write(out / "index.html", arcname="index.html")
-    z.write(out / "sw.js", arcname="sw.js")
-
-print("Created files:")
-print(out / "index.html")
-print(out / "sw.js")
-print(zip_path)
-print("index.html bytes:", (out / "index.html").stat().st_size)
-print("sw.js bytes:", (out / "sw.js").stat().st_size)
