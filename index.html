@@ -1268,5 +1268,149 @@ function initOrbit() {
       }
     });
   </script>
+  
+// VtrixOrbit guided ERP chatbot
+
+(function () {
+  var openBtn = document.getElementById("vx-chat-button");
+  var closeBtn = document.getElementById("vx-chat-close");
+  var chat = document.getElementById("vx-chat-window");
+  var messages = document.getElementById("vx-chat-messages");
+  var options = document.getElementById("vx-chat-options");
+
+  if (!openBtn || !chat || !messages || !options) return;
+
+  var WA = "918140633796";
+
+  var topics = {
+    "ERP Consulting":
+      "Our ERP consulting service includes business process analysis, ERP selection, workflow planning and digital transformation.",
+
+    "ERP Implementation":
+      "We help with requirement analysis, ERP configuration, data migration, testing, user training and go-live.",
+
+    "ERP Customisation":
+      "We provide custom workflows, modules, reports, dashboards and business-specific enhancements.",
+
+    "Integration & Support":
+      "We help integrate CRM, accounting, HRMS and third-party applications. We also provide training and ongoing support.",
+
+    "Aasaan ERP Products":
+      "We work with Aasaan ERP solutions for manufacturing, inventory, procurement, finance, CRM and business management.",
+
+    "Solver Solutions Products":
+      "We partner with Solver Solutions for business software, including Speed Plus 9 and i-Genius 2.0."
+  };
+
+  function addMessage(text, type) {
+    var div = document.createElement("div");
+    div.className = "vx-message " + type;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function showOptions(items) {
+    options.replaceChildren();
+
+    items.forEach(function (item) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = item;
+
+      button.addEventListener("click", function () {
+        selectOption(item);
+      });
+
+      options.appendChild(button);
+    });
+  }
+
+  function welcome() {
+    addMessage(
+      "Hello! Welcome to VtrixOrbit Technologies. 👋\n\nI am your ERP enquiry assistant. How can I help your business?",
+      "vx-bot"
+    );
+
+    showOptions([
+      "ERP Consulting",
+      "ERP Implementation",
+      "ERP Customisation",
+      "Integration & Support",
+      "Aasaan ERP Products",
+      "Solver Solutions Products",
+      "Talk to Our Team"
+    ]);
+  }
+
+  function selectOption(choice) {
+    addMessage(choice, "vx-user");
+
+    if (topics[choice]) {
+      addMessage(
+        topics[choice] +
+        "\n\nWould you like to discuss your business requirements with our team?",
+        "vx-bot"
+      );
+
+      showOptions([
+        "Request a Demo",
+        "Talk to Our Team",
+        "Main Menu"
+      ]);
+
+    } else if (choice === "Request a Demo") {
+      addMessage(
+        "Great! Our team can understand your requirements and arrange a suitable product demonstration.",
+        "vx-bot"
+      );
+
+      showOptions([
+        "Talk to Our Team",
+        "Main Menu"
+      ]);
+
+    } else if (choice === "Talk to Our Team") {
+      addMessage(
+        "Connect with our team on WhatsApp to discuss your ERP requirements.",
+        "vx-bot"
+      );
+
+      showOptions([
+        "Continue on WhatsApp",
+        "Main Menu"
+      ]);
+
+    } else if (choice === "Continue on WhatsApp") {
+      var message =
+        "Hello VtrixOrbit Technologies! I visited your website and would like to discuss ERP solutions for my business.";
+
+      window.open(
+        "https://wa.me/" + WA + "?text=" +
+        encodeURIComponent(message),
+        "_blank",
+        "noopener"
+      );
+
+      showOptions(["Main Menu"]);
+
+    } else if (choice === "Main Menu") {
+      welcome();
+    }
+  }
+
+  openBtn.addEventListener("click", function () {
+    chat.classList.add("open");
+
+    if (!messages.children.length) {
+      welcome();
+    }
+  });
+
+  closeBtn.addEventListener("click", function () {
+    chat.classList.remove("open");
+  });
+
+})();
 </body>
 </html>
