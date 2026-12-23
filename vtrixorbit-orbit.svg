@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">VtrixOrbit Technologies — Neon Orbital ERP Services</title>
+<desc id="d">A glowing blue planet with the VtrixOrbit Technologies logo and four connected ERP service satellites.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#10285c"/><stop offset="1" stop-color="#020817"/></radialGradient>
+ <radialGradient id="planet" cx="32%" cy="25%"><stop stop-color="#a7eaff"/><stop offset=".22" stop-color="#247fe5"/><stop offset=".7" stop-color="#071b55"/><stop offset="1" stop-color="#02091d"/></radialGradient>
+ <linearGradient id="orbit"><stop stop-color="#27caff"/><stop offset=".5" stop-color="#346dff"/><stop offset="1" stop-color="#b14dff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><circle cx="600" cy="280" r="220"/></clipPath>
+</defs>
+<rect width="1200" height="560" fill="url(#bg)"/>
+<g fill="#b8d9ff" opacity=".65"><circle cx="70" cy="70" r="2"/><circle cx="180" cy="410" r="2"/><circle cx="340" cy="80" r="1.5"/><circle cx="1030" cy="90" r="2"/><circle cx="1110" cy="430" r="2"/><circle cx="940" cy="500" r="1.5"/><circle cx="70" cy="300" r="1.5"/><circle cx="820" cy="38" r="1.5"/><circle cx="510" cy="510" r="1.5"/></g>
+<ellipse cx="600" cy="280" rx="510" ry="145" fill="none" stroke="#176cff" stroke-width="7" opacity=".25" filter="url(#glow)"/>
+<ellipse cx="600" cy="280" rx="510" ry="145" fill="none" stroke="url(#orbit)" stroke-width="5" transform="rotate(-13 600 280)" stroke-dasharray="1750 80" filter="url(#glow)"/>
+<circle cx="600" cy="280" r="225" fill="#0755c9" opacity=".22" filter="url(#glow)"/>
+<circle cx="600" cy="280" r="220" fill="url(#planet)" stroke="#62cfff" stroke-width="5"/>
+<g clip-path="url(#clip)" opacity=".45" fill="none" stroke="#4bbcff"><path d="M360 190 Q600 80 830 190M350 250 Q600 145 850 250M370 340 Q600 430 820 340M420 100 Q500 280 420 450M780 100 Q700 280 780 450" stroke-width="2"/><path d="M370 280H830M600 60V500" stroke-width="1"/></g>
+<g fill="#d9f5ff" font-family="Arial,sans-serif" text-anchor="middle">
+ <text x="600" y="267" font-size="52" font-weight="700">Vtrix<tspan fill="#25aaff">Orbit</tspan></text>
+ <text x="600" y="306" font-size="22" letter-spacing="7" font-weight="700">TECHNOLOGIES</text>
+</g>
+<g font-family="Arial,sans-serif" fill="#f3f8ff" font-weight="700" font-size="29">
+ <text x="88" y="120">ERP</text><text x="88" y="154">Implementation</text>
+ <text x="890" y="86">ERP Consulting</text>
+ <text x="910" y="440">ERP</text><text x="910" y="474">Customisation</text>
+ <text x="88" y="445">Integration &amp;</text><text x="88" y="480">Support</text>
+</g>
+<g fill="#c5eaff" stroke="#287fff" stroke-width="5" filter="url(#glow)">
+ <g transform="translate(250 170)"><rect x="-18" y="-15" width="36" height="30" rx="5"/><path d="M-22 -9L-78 -30 -74 6 -22 12M22 -9L78 -30 74 6 22 12" fill="#1656bb"/><path d="M-68 -20L-40 -11 -42 0 -70 -8M42 -11L70 -20 70 -8 42 0" fill="#8bdfff" stroke="none"/></g>
+ <g transform="translate(900 145)"><rect x="-18" y="-15" width="36" height="30" rx="5"/><path d="M-22 -9L-78 -30 -74 6 -22 12M22 -9L78 -30 74 6 22 12" fill="#1656bb"/></g>
+ <g transform="translate(900 390)"><rect x="-18" y="-15" width="36" height="30" rx="5"/><path d="M-22 -9L-78 -30 -74 6 -22 12M22 -9L78 -30 74 6 22 12" fill="#1656bb"/></g>
+ <g transform="translate(260 390)"><rect x="-18" y="-15" width="36" height="30" rx="5"/><path d="M-22 -9L-78 -30 -74 6 -22 12M22 -9L78 -30 74 6 22 12" fill="#1656bb"/></g>
+</g>
+<g fill="none" stroke="#6ddcff" stroke-width="3" opacity=".8"><path d="M250 170L380 205M900 145L805 200M900 390L810 355M260 390L390 355"/></g>
+</svg>
