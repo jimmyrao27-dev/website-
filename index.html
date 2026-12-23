@@ -709,14 +709,7 @@
         var clock=new THREE.Clock(), elapsed=0, raf=0;
         function resize(){var w=Math.max(canvas.clientWidth,1),h=Math.max(canvas.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
         resize();window.addEventListener("resize",resize,{passive:true});
-        function animate(orbiters.forEach(function(o) {
-  var a = o.svc.phase + elapsed * o.svc.speed;
-
-  o.satellite.position.set(
-    o.svc.a * Math.cos(a),
-    o.svc.b * Math.sin(a),
-    0
-  );
+        function animate();
 
   o.satellite.rotation.y = elapsed * 0.7;
   o.satellite.rotation.z = Math.sin(a) * 0.18;
