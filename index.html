@@ -106,11 +106,15 @@
     }
 
     .vx-banner {
-      width: min(100%, 1120px);
-      height: clamp(64px, 10vw, 118px);
-      margin: 12px auto 8px;
-      border-radius: 14px;
-      background: #020b24 url("./vtrixorbit-banner.jpg") center / contain no-repeat;
+      width: min(calc(100vw - 10vw), 1120px);
+      aspect-ratio: 1200 / 560;
+      min-height: 180px;
+      margin: 18px auto 14px;
+      border: 1px solid rgba(95, 208, 255, .24);
+      border-radius: 12px;
+      background: #020b24 url("./vtrixorbit-banner.jpg") center / cover no-repeat;
+      box-shadow: 0 18px 50px rgba(5, 35, 102, .18);
+      overflow: hidden;
     }
 
     .hero {
@@ -273,6 +277,14 @@
       #cv { height: 300px; }
       form { grid-template-columns: minmax(0, 1fr); }
       .contact-layout { grid-template-columns: minmax(0, 1fr); }
+      .vx-banner {
+        width: 100%;
+        min-height: 160px;
+        margin: 12px auto 10px;
+        border-radius: 8px;
+        background-size: cover;
+        background-position: center;
+      }
     }
 
     @media (max-width: 420px) {
@@ -280,7 +292,7 @@
       .logo img { height: 32px; }
       .card { padding: 18px; }
       #cv { height: 250px; }
-      .vx-banner { aspect-ratio: 4 / 3; background-size: cover; }
+      .vx-banner { aspect-ratio: 16 / 9; min-height: 150px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
