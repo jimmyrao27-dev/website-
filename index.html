@@ -728,7 +728,18 @@
           orbiters.forEach(function(o){var a=o.svc.phase+elapsed*o.svc.speed;o.satellite.position.set(o.svc.a*Math.cos(a),o.svc.b*Math.sin(a),0);o.satellite.rotation.y=elapsed*.7;o.satellite.rotation.z=Math.sin(a)*.18;});
           renderer.render(scene,camera);
         }
-        animate();
+        animate(orbiters.forEach(function(o) {
+  var a = o.svc.phase + elapsed * o.svc.speed;
+
+  o.satellite.position.set(
+    o.svc.a * Math.cos(a),
+    o.svc.b * Math.sin(a),
+    0
+  );
+
+  o.satellite.rotation.y = elapsed * 0.7;
+  o.satellite.rotation.z = Math.sin(a) * 0.18;
+}););
 
         // Record the actual rendered 3D canvas as a 15-second WebM brand video.
         var recButton=byId("record-orbit"), status=byId("record-status");
