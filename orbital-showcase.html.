@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>VtrixOrbit Technologies | ERP Services</title>
+
+  <link rel="stylesheet" href="orbital-showcase.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<section class="orbital-section">
+
+  <div class="heading">
+    <h1>VtrixOrbit Technologies</h1>
+    <p>One Connected Orbit. Four ERP Capabilities.</p>
+  </div>
+
+  <div id="orbital-container"></div>
+
+  <div class="service-list">
+    <span>ERP Implementation</span>
+    <span>ERP Consulting</span>
+    <span>ERP Customisation</span>
+    <span>Integration & Support</span>
+  </div>
+
+  <div class="video-controls">
+    <button id="recordBtn">Record 15-Second Video</button>
+    <button id="stopBtn" disabled>Stop Recording</button>
+  </div>
+
+  <p class="video-note">
+    Experience our connected ERP services.
+  </p>
+
+</section>
+
+<script type="module" src="orbital-showcase.js"></script>
+
+</body>
+</html>
