@@ -1,0 +1,371 @@
+
+import * as THREE from "three";
+
+const container = document.getElementById(
+  "orbital-container"
+);
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  2000
+);
+
+camera.position.set(0, 0, 850);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true,
+  preserveDrawingBuffer: true
+});
+
+renderer.setSize(
+  container.clientWidth,
+  container.clientHeight
+);
+
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio, 2)
+);
+
+container.appendChild(renderer.domElement);
+
+// LIGHTING
+
+scene.add(new THREE.AmbientLight(0x7799ff, 2));
+
+const blueLight = new THREE.PointLight(
+  0x168dff, 1500, 1500
+);
+
+blueLight.position.set(-250, 250, 300);
+scene.add(blueLight);
+
+const violetLight = new THREE.PointLight(
+  0x923dff, 1100, 1200
+);
+
+violetLight.position.set(250, -150, -200);
+scene.add(violetLight);
+
+// STARS
+
+const starGeometry = new THREE.BufferGeometry();
+const starPositions = [];
+
+for (let i = 0; i < 1200; i++) {
+  starPositions.push(
+    (Math.random() - 0.5) * 1600,
+    (Math.random() - 0.5) * 1000,
+    (Math.random() - 0.5) * 700
+  );
+}
+
+starGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(starPositions, 3)
+);
+
+const stars = new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    color: 0x9ccfff,
+    size: 2
+  })
+);
+
+scene.add(stars);
+
+// CENTRAL PLANET
+
+const planetGeometry = new THREE.SphereGeometry(
+  175, 96, 96
+);
+
+const planetMaterial = new THREE.MeshPhongMaterial({
+  color: 0x176ac4,
+  shininess: 40,
+  specular: 0x75caff
+});
+
+const planet = new THREE.Mesh(
+  planetGeometry,
+  planetMaterial
+);
+
+scene.add(planet);
+
+// LOGO ON PLANET
+
+const logoTexture = new THREE.TextureLoader();
+
+logoTexture.load("VtrixOrbit-Logo.png", texture => {
+  const logo = new THREE.Mesh(
+    new THREE.PlaneGeometry(150, 85),
+    new THREE.MeshBasicMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false
+    })
+  );
+
+  logo.position.set(0, 0, 178);
+  scene.add(logo);
+});
+
+// ORBIT CONFIGURATION
+
+const services = [
+  {
+    name: "ERP Implementation",
+    a: 290,
+    b: 110,
+    speed: 0.65,
+    phase: 0,
+    color: 0x168dff,
+    inclination: 0.15
+  },
+
+  {
+    name: "ERP Consulting",
+    a: 340,
+    b: 150,
+    speed: -0.48,
+    phase: 1.5,
+    color: 0x32c8ff,
+    inclination: -0.3
+  },
+
+  {
+    name: "ERP Customisation",
+    a: 310,
+    b: 190,
+    speed: 0.55,
+    phase: 3,
+    color: 0x9b55ff,
+    inclination: 0.4
+  },
+
+  {
+    name: "Integration & Support",
+    a: 360,
+    b: 125,
+    speed: -0.38,
+    phase: 4.5,
+    color: 0x35aaff,
+    inclination: -0.5
+  }
+];
+
+const satellites = [];
+
+// CREATE ORBITAL PATHS
+
+services.forEach(service => {
+
+  const points = [];
+
+  for (let i = 0; i <= 200; i++) {
+
+    const angle = (i / 200) * Math.PI * 2;
+
+    points.push(
+      new THREE.Vector3(
+        service.a * Math.cos(angle),
+        service.b * Math.sin(angle),
+        0
+      )
+    );
+  }
+
+  const orbitGeometry =
+    new THREE.BufferGeometry().setFromPoints(points);
+
+  const orbitMaterial = new THREE.LineBasicMaterial({
+    color: service.color,
+    transparent: true,
+    opacity: 0.65
+  });
+
+  const orbit = new THREE.LineLoop(
+    orbitGeometry,
+    orbitMaterial
+  );
+
+  orbit.rotation.z = service.inclination;
+
+  scene.add(orbit);
+
+  // SATELLITE BODY
+
+  const satelliteGroup = new THREE.Group();
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(24, 20, 20),
+    new THREE.MeshPhongMaterial({
+      color: 0xb9d9ed,
+      shininess: 100
+    })
+  );
+
+  satelliteGroup.add(body);
+
+  // SOLAR PANELS
+
+  const panelMaterial = new THREE.MeshPhongMaterial({
+    color: 0x0755ad,
+    emissive: 0x052c62
+  });
+
+  [-1, 1].forEach(side => {
+
+    const panel = new THREE.Mesh(
+      new THREE.BoxGeometry(55, 18, 3),
+      panelMaterial
+    );
+
+    panel.position.x = side * 40;
+
+    satelliteGroup.add(panel);
+
+  });
+
+  scene.add(satelliteGroup);
+
+  satellites.push({
+    mesh: satelliteGroup,
+    service: service
+  });
+
+});
+
+// ANIMATION
+
+const clock = new THREE.Clock();
+
+function animate() {
+
+  requestAnimationFrame(animate);
+
+  const elapsed = clock.getElapsedTime();
+
+  planet.rotation.y += 0.0015;
+
+  stars.rotation.y += 0.0001;
+
+  satellites.forEach(satellite => {
+
+    const s = satellite.service;
+
+    const angle = s.phase + elapsed * s.speed;
+
+    const x = s.a * Math.cos(angle);
+    const y = s.b * Math.sin(angle);
+
+    const cos = Math.cos(s.inclination);
+    const sin = Math.sin(s.inclination);
+
+    satellite.mesh.position.set(
+      x * cos - y * sin,
+      x * sin + y * cos,
+      0
+    );
+
+    satellite.mesh.rotation.z = angle;
+
+  });
+
+  renderer.render(scene, camera);
+
+}
+
+animate();
+
+// RESPONSIVE
+
+window.addEventListener("resize", () => {
+
+  camera.aspect =
+    container.clientWidth / container.clientHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    container.clientWidth,
+    container.clientHeight
+  );
+
+});
+
+// VIDEO RECORDING
+
+let recorder;
+let chunks = [];
+
+document.getElementById("recordBtn")
+.addEventListener("click", () => {
+
+  const stream = renderer.domElement.captureStream(30);
+
+  recorder = new MediaRecorder(stream, {
+    mimeType: "video/webm"
+  });
+
+  chunks = [];
+
+  recorder.ondataavailable = event => {
+    if (event.data.size > 0) {
+      chunks.push(event.data);
+    }
+  };
+
+  recorder.onstop = () => {
+
+    const video = new Blob(chunks, {
+      type: "video/webm"
+    });
+
+    const url = URL.createObjectURL(video);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "VtrixOrbit-ERP-Showcase.webm";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+  };
+
+  recorder.start();
+
+  document.getElementById("recordBtn").disabled = true;
+  document.getElementById("stopBtn").disabled = false;
+
+  setTimeout(() => {
+
+    if (recorder && recorder.state === "recording") {
+      recorder.stop();
+      document.getElementById("recordBtn").disabled = false;
+      document.getElementById("stopBtn").disabled = true;
+    }
+
+  }, 15000);
+
+});
+
+document.getElementById("stopBtn")
+.addEventListener("click", () => {
+
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+  }
+
+  document.getElementById("recordBtn").disabled = false;
+  document.getElementById("stopBtn").disabled = true;
+
+});
